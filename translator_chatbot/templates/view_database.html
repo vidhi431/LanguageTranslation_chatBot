@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Database - Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #2c3e50;
+            color: white;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            border-bottom: 1px solid #34495e;
+        }
+        .sidebar a:hover {
+            background-color: #34495e;
+        }
+        .sidebar a.active {
+            background-color: #3498db;
+        }
+        .table-card {
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .schema-column {
+            font-family: monospace;
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .column-name {
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        .column-type {
+            color: #e74c3c;
+        }
+        .column-pk {
+            color: #f39c12;
+        }
+        .column-nullable {
+            color: #27ae60;
+        }
+        .nav-tabs .nav-link {
+            color: #2c3e50;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: #fff;
+            border-color: #dee2e6 #dee2e6 #fff;
+            color: #3498db;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-0">
+                <div class="text-center py-4">
+                    <h4><i class="fas fa-user-shield"></i> Admin</h4>
+                </div>
+                <a href="/admin-dashboard/">
+                    <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+                </a>
+                <a href="/manage-users/">
+                    <i class="fas fa-users me-2"></i> Manage Users
+                </a>
+                <a href="/view-database/" class="active">
+                    <i class="fas fa-database me-2"></i> View Database
+                </a>
+                <a href="/chatbot/">
+                    <i class="fas fa-robot me-2"></i> Chatbot
+                </a>
+                <a href="/logout/">
+                    <i class="fas fa-sign-out-alt me-2"></i> Logout
+                </a>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-10 p-4">
+                <h2 class="mb-4"><i class="fas fa-database"></i> Database Management</h2>
+                
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                
+                <!-- Back Button -->
+                <div class="mb-3">
+                    <a href="/admin-dashboard/" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+                    </a>
+                </div>
+                
+                <!-- Database Tables -->
+                {% if tables %}
+                    <!-- Tabs for each table -->
+                    <ul class="nav nav-tabs mb-3" id="tableTabs" role="tablist">
+                        {% for table in tables %}
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link {% if forloop.first %}active{% endif %}" 
+                                    id="tab-{{ forloop.counter }}" 
+                                    data-bs-toggle="tab" 
+                                    data-bs-target="#table-{{ forloop.counter }}" 
+                                    type="button" 
+                                    role="tab">
+                                <i class="fas fa-table me-2"></i>{{ table.name }}
+                                <span class="badge bg-primary ms-2">{{ table.row_count }}</span>
+                            </button>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    
+                    <!-- Tab Content -->
+                    <div class="tab-content" id="tableTabContent">
+                        {% for table in tables %}
+                        <div class="tab-pane fade {% if forloop.first %}show active{% endif %}" 
+                             id="table-{{ forloop.counter }}" 
+                             role="tabpanel">
+                            
+                            <div class="card table-card mb-4">
+                                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-table me-2"></i> Table: {{ table.name }}
+                                    </h5>
+                                    <span class="badge bg-light text-dark">{{ table.row_count }} rows</span>
+                                </div>
+                                <div class="card-body">
+                                    <!-- Schema Information -->
+                                    <h6 class="text-muted mb-3"><i class="fas fa-info-circle me-2"></i>Schema</h6>
+                                    <div class="schema-column">
+                                        {% for column in table.columns %}
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <span class="column-name">
+                                                    {% if column.5 %}<i class="fas fa-key text-warning" title="Primary Key"></i> {% endif %}{{ column.1 }}
+                                                </span>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <span class="column-type">{{ column.2 }}</span>
+                                            </div>
+                                            <div class="col-md-3">
+                                                {% if column.3 == 1 %}
+                                                <span class="column-nullable"><i class="fas fa-check-circle"></i> NOT NULL</span>
+                                                {% else %}
+                                                <span class="text-muted">NULL</span>
+                                                {% endif %}
+                                            </div>
+                                            <div class="col-md-3">
+                                                {% if column.4 %}
+                                                <span class="text-info">Default: {{ column.4 }}</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                    
+                                    <!-- Sample Data -->
+                                    {% if table.sample_rows %}
+                                    <h6 class="text-muted mb-3 mt-4"><i class="fas fa-list me-2"></i>Sample Data (First 5 rows)</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped table-sm">
+                                            <thead>
+                                                <tr>
+                                                    {% for header in table.headers %}
+                                                    <th>{{ header }}</th>
+                                                    {% endfor %}
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for row in table.sample_rows %}
+                                                <tr>
+                                                    {% for cell in row %}
+                                                    <td>{{ cell|default:"NULL" }}</td>
+                                                    {% endfor %}
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i> No tables found in the database.
+                    </div>
+                {% endif %}
+                
+                <!-- Database Summary -->
+                {% if tables %}
+                <div class="card table-card mt-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i> Database Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            {% for table in tables %}
+                            <div class="col-md-3 mb-3">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <h6 class="card-title">{{ table.name }}</h6>
+                                        <p class="card-text">
+                                            <span class="badge bg-primary">{{ table.row_count }} rows</span>
+                                            <br>
+                                            <small class="text-muted">{{ table.columns|length }} columns</small>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

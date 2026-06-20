@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Translation Chatbot - Translator Chatbot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header / Navbar */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-login:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-register {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 50px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-start {
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-features {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-features:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 20px;
+            background: #f9f9f9;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .about-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .about-card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .about-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .steps {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .step p {
+            color: #666;
+        }
+
+        /* Team Section */
+        .team {
+            padding: 80px 20px;
+            background: #f9f9f9;
+        }
+
+        .team-members {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .team-member {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .team-member h3 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .team-member p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: #f9f9f9;
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Translation App Section */
+        .translator-app {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: none;
+        }
+
+        .translator-app.active {
+            display: block;
+        }
+
+        .translator-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .translator-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .chat-box {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 250px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            background: #667eea;
+            color: white;
+            margin-left: 20%;
+        }
+
+        .bot-message {
+            background: #e0e0e0;
+            color: #333;
+            margin-right: 20%;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #667eea;
+        }
+
+        #text-input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .translate-btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .translate-btn:hover {
+            background: #5568d3;
+        }
+
+        .mic-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .mic-btn:hover {
+            background: #c0392b;
+        }
+
+        .mic-btn.recording {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .speaker-btn {
+            background: #48c9b0;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .speaker-btn:hover {
+            background: #1abc9c;
+        }
+
+        .loading {
+            text-align: center;
+            color: #666;
+            padding: 10px;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            background: white;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 50px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="#" class="logo" onclick="showHome()">
+                Language Translation Chatbot
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showHome()">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#how-it-works">How Model Works</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+
+            <div class="auth-buttons">
+                <a href="/login/" class="btn btn-login">Login</a>
+                <a href="/register/" class="btn btn-register">Register</a>
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Break Language Barriers with Language Translation Chatbot</h1>
+            <p>Experience seamless translation in both text and voice. Our AI-powered chatbot supports 60+ languages with real-time speech recognition and audio output.</p>
+            <div class="hero-buttons">
+                <button class="btn-start" onclick="startTranslation()">🚀 Start Translation</button>
+                <button class="btn-features" onclick="scrollToSection('how-it-works')">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <div class="about-card">
+                <div class="about-card-icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>To make language translation accessible to everyone, everywhere, through innovative AI technology.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-card-icon">💡</div>
+                <h3>Innovation</h3>
+                <p>Leveraging cutting-edge speech recognition and neural machine translation for accurate results.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-card-icon">🌍</div>
+                <h3>Global Reach</h3>
+                <p>Breaking down language barriers across 60+ languages with support for text and voice.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <h2 class="section-title">How Model Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Input</h3>
+                <p>Enter text or use voice input. Our system captures your words through advanced speech recognition.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Process</h3>
+                <p>AI analyzes and translates content using neural machine translation for accurate results.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Output</h3>
+                <p>Receive translation in text or audio format. Listen to translations spoken aloud in the target language.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <h2 class="section-title">Our Team</h2>
+        <div class="team-members">
+            <div class="team-member">
+                <div class="team-avatar">👨‍💻</div>
+                <h3>Tanya Dubey</h3>
+                <p>Lead Developer</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">👨‍💻</div>
+                <h3>Rachna Sharma</h3>
+                <p>Project Manager</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">👨‍💻</div>
+                <h3>Vidhi Pal</h3>
+                <p>Machine Learning Engineer</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">👨‍💻</div>
+                <h3>Sandhya Bharti</h3>
+                <p>UI/UX Designer</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-container">
+            <form class="contact-form" onsubmit="submitContact(event)">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Translation App Section -->
+    <section class="translator-app" id="translator">
+        <a href="#" class="back-btn" onclick="showHome()">← Back to Home</a>
+        <div class="translator-container">
+            <h2>Language Translation Chatbot Translator</h2>
+            
+            <div class="chat-box" id="chat-box">
+                <div class="message bot-message">
+                    Hello! I'm your translator assistant. You can:
+                    <br>• Type text and translate
+                    <br>• Use microphone for voice input
+                    <br>• Listen to translation as audio
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="text-input" placeholder="Enter text to translate..." autocomplete="off">
+                <select id="source-lang">
+                    <option value="auto">Auto Detect</option>
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="it">Italian</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="ru">Russian</option>
+                    <option value="ja">Japanese</option>
+                    <option value="ko">Korean</option>
+                    <option value="zh-CN">Chinese (Simplified)</option>
+                    <option value="zh-TW">Chinese (Traditional)</option>
+                    <option value="ar">Arabic</option>
+                    <option value="hi">Hindi</option>
+                    <option value="nl">Dutch</option>
+                    <option value="sv">Swedish</option>
+                    <option value="pl">Polish</option>
+                    <option value="el">Greek</option>
+                    <option value="tr">Turkish</option>
+                    <option value="vi">Vietnamese</option>
+                    <option value="th">Thai</option>
+                    <option value="id">Indonesian</option>
+                    <option value="ms">Malay</option>
+                    <option value="uk">Ukrainian</option>
+                    <option value="cs">Czech</option>
+                    <option value="ro">Romanian</option>
+                    <option value="hu">Hungarian</option>
+                    <option value="fi">Finnish</option>
+                    <option value="no">Norwegian</option>
+                    <option value="da">Danish</option>
+                    <option value="iw">Hebrew</option>
+                    <option value="fa">Persian</option>
+                    <option value="ur">Urdu</option>
+                    <option value="bn">Bengali</option>
+                    <option value="ta">Tamil</option>
+                    <option value="te">Telugu</option>
+                    <option value="mr">Marathi</option>
+                    <option value="gu">Gujarati</option>
+                    <option value="pa">Punjabi</option>
+                    <option value="ml">Malayalam</option>
+                    <option value="kn">Kannada</option>
+                    <option value="ne">Nepali</option>
+                    <option value="sw">Swahili</option>
+                    <option value="am">Amharic</option>
+                    <option value="af">Afrikaans</option>
+                    <option value="is">Icelandic</option>
+                    <option value="et">Estonian</option>
+                    <option value="lv">Latvian</option>
+                    <option value="lt">Lithuanian</option>
+                    <option value="sr">Serbian</option>
+                    <option value="hr">Croatian</option>
+                    <option value="bs">Bosnian</option>
+                    <option value="sq">Albanian</option>
+                    <option value="mk">Macedonian</option>
+                    <option value="bg">Bulgarian</option>
+                    <option value="sk">Slovak</option>
+                    <option value="sl">Slovenian</option>
+                    <option value="cy">Welsh</option>
+                    <option value="ga">Irish</option>
+                    <option value="gd">Scots Gaelic</option>
+                    <option value="lb">Luxembourgish</option>
+                    <option value="mt">Maltese</option>
+                </select>
+                <select id="target-lang">
+                    <option value="en" selected>English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="it">Italian</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="ru">Russian</option>
+                    <option value="ja">Japanese</option>
+                    <option value="ko">Korean</option>
+                    <option value="zh-CN">Chinese (Simplified)</option>
+                    <option value="zh-TW">Chinese (Traditional)</option>
+                    <option value="ar">Arabic</option>
+                    <option value="hi">Hindi</option>
+                    <option value="nl">Dutch</option>
+                    <option value="sv">Swedish</option>
+                    <option value="pl">Polish</option>
+                    <option value="el">Greek</option>
+                    <option value="tr">Turkish</option>
+                    <option value="vi">Vietnamese</option>
+                    <option value="th">Thai</option>
+                    <option value="id">Indonesian</option>
+                    <option value="ms">Malay</option>
+                    <option value="uk">Ukrainian</option>
+                    <option value="cs">Czech</option>
+                    <option value="ro">Romanian</option>
+                    <option value="hu">Hungarian</option>
+                    <option value="fi">Finnish</option>
+                    <option value="no">Norwegian</option>
+                    <option value="da">Danish</option>
+                    <option value="iw">Hebrew</option>
+                    <option value="fa">Persian</option>
+                    <option value="ur">Urdu</option>
+                    <option value="bn">Bengali</option>
+                    <option value="ta">Tamil</option>
+                    <option value="te">Telugu</option>
+                    <option value="mr">Marathi</option>
+                    <option value="gu">Gujarati</option>
+                    <option value="pa">Punjabi</option>
+                    <option value="ml">Malayalam</option>
+                    <option value="kn">Kannada</option>
+                    <option value="ne">Nepali</option>
+                    <option value="sw">Swahili</option>
+                    <option value="am">Amharic</option>
+                    <option value="af">Afrikaans</option>
+                    <option value="is">Icelandic</option>
+                    <option value="et">Estonian</option>
+                    <option value="lv">Latvian</option>
+                    <option value="lt">Lithuanian</option>
+                    <option value="sr">Serbian</option>
+                    <option value="hr">Croatian</option>
+                    <option value="bs">Bosnian</option>
+                    <option value="sq">Albanian</option>
+                    <option value="mk">Macedonian</option>
+                    <option value="bg">Bulgarian</option>
+                    <option value="sk">Slovak</option>
+                    <option value="sl">Slovenian</option>
+                    <option value="cy">Welsh</option>
+                    <option value="ga">Irish</option>
+                    <option value="gd">Scots Gaelic</option>
+                    <option value="lb">Luxembourgish</option>
+                    <option value="mt">Maltese</option>
+                </select>
+            </div>
+
+            <div class="btn-group">
+                <button class="translate-btn" onclick="translateText()">🔄 Translate</button>
+                <button class="mic-btn" id="mic-btn" onclick="toggleRecording()">🎤 Voice</button>
+                <button class="speaker-btn" onclick="toggleAudioOutput()" id="speaker-btn">🔊 Audio</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Language Translation Chatbot</h3>
+                <p>Breaking language barriers with AI-powered translation technology.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#team">Team</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📧 tanyadubey316@gmail.com</p>
+                <p>📞 +91 8934057391</p>
+                <p>📍 School of Managemment Sciences,Lucknow</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Language Translation Chatbot. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let audioOutputEnabled = false;
+        let isRecording = false;
+        let recognition;
+        let currentAudio = null;
+
+        // Initialize Web Speech API
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById('text-input').value = transcript;
+                stopRecording();
+                translateText();
+            };
+
+            recognition.onerror = function(event) {
+                stopRecording();
+                addMessage('Voice recognition error: ' + event.error, false);
+            };
+        }
+
+        function showHome() {
+            document.getElementById('home').style.display = 'flex';
+            document.getElementById('translator').classList.remove('active');
+            document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function startTranslation() {
+            // Check if user is authenticated by making a request
+            fetch('/chatbot/', { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        // User is authenticated, go to chatbot
+                        window.location.href = '/chatbot/';
+                    } else if (response.status === 302 || response.status === 200) {
+                        // Check if redirected to login
+                        window.location.href = '/chatbot/';
+                    }
+                })
+                .catch(() => {
+                    // If any error, redirect to login
+                    window.location.href = '/login/';
+                });
+        }
+
+        function showTranslator() {
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('translator').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function toggleAudioOutput() {
+            audioOutputEnabled = !audioOutputEnabled;
+            const btn = document.getElementById('speaker-btn');
+            btn.style.background = audioOutputEnabled ? '#1abc9c' : '#48c9b0';
+        }
+
+        function toggleRecording() {
+            if (isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        }
+
+        function startRecording() {
+            if (recognition) {
+                isRecording = true;
+                document.getElementById('mic-btn').classList.add('recording');
+                recognition.start();
+            } else {
+                addMessage('Voice recognition not supported in this browser.', false);
+            }
+        }
+
+        function stopRecording() {
+            isRecording = false;
+            document.getElementById('mic-btn').classList.remove('recording');
+        }
+
+        // Function to play audio from base64 data
+        function playAudio(base64Audio, audioFormat, messageDiv) {
+            try {
+                let mimeType = 'audio/mpeg';
+                if (audioFormat === 'wav') {
+                    mimeType = 'audio/wav';
+                }
+                const audioUrl = `data:${mimeType};base64,${base64Audio}`;
+                const audio = new Audio(audioUrl);
+                audio.volume = 1.0;
+                currentAudio = audio;
+
+                audio.play().then(() => {
+                    console.log('Audio playback started');
+                }).catch(err => {
+                    console.error('Autoplay blocked or playback error:', err);
+                    if (messageDiv) {
+                        const player = document.createElement('audio');
+                        player.controls = true;
+                        player.src = audioUrl;
+                        player.style.marginTop = '8px';
+                        player.style.width = '100%';
+                        messageDiv.appendChild(player);
+                    }
+                    addMessage('Audio playback was blocked by your browser. A player has been added below the message.', false);
+                });
+
+                audio.onended = function() {
+                    currentAudio = null;
+                };
+            } catch (err) {
+                console.error('Error decoding audio:', err);
+                addMessage('Audio processing failed.', false);
+            }
+        }
+
+        function addMessage(text, isUser) {
+            const chatBox = document.getElementById('chat-box');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+            messageDiv.textContent = text;
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            return messageDiv;
+        }
+
+        function showLoading() {
+            const chatBox = document.getElementById('chat-box');
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'loading';
+            loadingDiv.id = 'loading';
+            loadingDiv.textContent = 'Translating...';
+            chatBox.appendChild(loadingDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function hideLoading() {
+            const loading = document.getElementById('loading');
+            if (loading) loading.remove();
+        }
+
+function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        async function translateText() {
+            const textInput = document.getElementById('text-input');
+            const sourceLang = document.getElementById('source-lang').value;
+            const targetLang = document.getElementById('target-lang').value;
+            const text = textInput.value.trim();
+
+            if (!text) {
+                addMessage('Please enter some text or use voice input.', false);
+                return;
+            }
+
+            addMessage(text, true);
+            textInput.value = '';
+            showLoading();
+
+            try {
+                const formData = new FormData();
+                formData.append('text', text);
+                formData.append('source_lang', sourceLang);
+                formData.append('target_lang', targetLang);
+                formData.append('generate_audio', audioOutputEnabled ? 'true' : 'false');
+
+                const response = await fetch('/translate/', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken')
+                    }
+                });
+
+                const data = await response.json();
+                hideLoading();
+
+                if (data.success) {
+                    let responseText = data.translated_text;
+                    if (sourceLang === 'auto' && data.detected_language) {
+                        responseText += ` (from ${data.detected_language})`;
+                    }
+                    const messageDiv = addMessage(responseText, false);
+                    
+                    if (data.audio_output && audioOutputEnabled) {
+                        playAudio(data.audio_output, data.audio_format, messageDiv);
+                    }
+                    if (data.audio_error) {
+                        addMessage('Audio error: ' + data.audio_error, false);
+                    }
+                } else {
+                    addMessage('Error: ' + data.error, false);
+                }
+            } catch (error) {
+                hideLoading();
+                addMessage('Error: Failed to connect to translation service.', false);
+            }
+        }
+
+        document.getElementById('text-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') translateText();
+        });
+
+        function submitContact(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('email', email);
+            formData.append('message', message);
+            
+            fetch('/contact/', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    document.getElementById('name').value = '';
+                    document.getElementById('email').value = '';
+                    document.getElementById('message').value = '';
+                } else {
+                    alert(data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            });
+        }
+    </script>
+</body>
+</html>
+
